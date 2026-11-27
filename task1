@@ -1,0 +1,31 @@
+#include <iostream>
+#include <clocale>
+using namespace std;
+
+int orderTotal(int dishes, int dishPrice, int coupons)
+{
+    if (dishes < 0 || dishPrice < 0 || coupons < 0)
+        return -1;
+    int s = dishes * dishPrice - coupons * 5;
+    if (s < 0)
+        s = 0;
+    return s;
+}
+
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    int a, b, c, s;
+    cout << "Введите количество блюд: ";
+    cin >> a;
+    cout << "Введите цену одного блюда: ";
+    cin >> b;
+    cout << "Введите количество купонов: ";
+    cin >> c;
+    s = orderTotal(a, b, c);
+    if (s == -1)
+        cout << "Ошибка: аргументы не могут быть отрицательными";
+    else
+        cout << "Итоговая стоимость: " << s;
+    return 0;
+}
