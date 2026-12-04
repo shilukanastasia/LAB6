@@ -1,0 +1,26 @@
+#include <iostream>
+#include <clocale>
+using namespace std;
+bool redeemPoints(int& points, int cost)
+{
+    if (cost > 0 && points >= cost)
+    {
+        points = points - cost;
+        return true;
+    }
+    return false;
+}
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    int a, b;
+    cout << "Введите количество баллов: ";
+    cin >> a;
+    cout << "Введите стоимость покупки в баллах: ";
+    cin >> b;
+    if (redeemPoints(a, b))
+        cout << "Баллы списаны. Осталось: " << a << endl;
+    else
+        cout << "Невозможно списать баллы" << endl;
+    return 0;
+}
