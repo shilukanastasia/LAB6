@@ -1,0 +1,25 @@
+#include <iostream>
+#include <clocale>
+using namespace std;
+int serviceBill(int amount, int percent = 10, int minTip = 0)
+{
+    if (amount < 0 || percent < 0 || percent > 100)
+        return -1;
+    int a = amount * percent / 100;
+    if (a < minTip)
+        a = minTip;
+    return amount + a;
+}
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    int a, b, c;
+    cout << "Введите сумму счета: ";
+    cin >> a;
+    cout << "Введите процент чаевых (0-100): ";
+    cin >> b;
+    cout << "Введите минимальные чаевые: ";
+    cin >> c;
+    cout << "Итоговая сумма: " << serviceBill(a, b, c) << endl;
+    return 0;
+}
