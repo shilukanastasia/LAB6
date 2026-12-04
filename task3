@@ -1,0 +1,30 @@
+#include <iostream>
+#include <clocale>
+using namespace std;
+int drinkCost(int cups, int price)
+{
+    if (cups < 0 || price < 0)
+        return -1;
+    return cups * price;
+}
+int drinkCost(int cups, int price, bool large)
+{
+    if (cups < 0 || price < 0)
+        return -1;
+    int a = cups * price;
+    if (large)
+        a = a + cups * 2;
+    return a;
+}
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    int a, b;
+    cout << "Введите количество чашек: ";
+    cin >> a;
+    cout << "Введите цену одной чашки: ";
+    cin >> b;
+    cout << "Обычные напитки: " << drinkCost(a, b) << endl;
+    cout << "Большие напитки: " << drinkCost(a, b, true) << endl;
+    return 0;
+}
